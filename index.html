@@ -1,12 +1,576 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Casino Demo</title>
-  <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0614">
+  <title>Lucky Arcade – La tua sala giochi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="bg-fx" id="bg-fx" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#home" class="logo" aria-label="Vai alla home">
+      <span class="logo-suit">♠</span>
+      <span class="logo-text">Lucky<em>Arcade</em></span>
+      <span class="logo-suit red">♦</span>
+    </a>
+    <div class="top-right">
+      <a href="#missions" class="mission-link" title="Missioni giornaliere">🎯 Missioni giornaliere <span id="mission-badge" class="badge hidden">0</span></a>
+      <a href="#friends" class="mission-link" title="Amici">👥 Amici <span id="friends-badge" class="badge hidden">0</span></a>
+      <button id="account-btn" class="mission-link account-btn" type="button" title="Account">👤 Accedi</button>
+      <button id="mute-btn" class="icon-btn" title="Attiva/disattiva suoni" aria-label="Suoni">🔊</button>
+      <div class="wallet" title="I tuoi crediti virtuali">
+        <span class="coin-icon">🪙</span>
+        <span id="balance" class="wallet-amount">5000</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="broke" class="broke hidden">
+    Hai finito i crediti! Ritira le ricompense delle <a href="#missions">missioni giornaliere</a> per continuare a giocare.
+  </div>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section id="home" class="view active">
+      <div class="hero">
+        <p class="eyebrow">✦ Sala giochi virtuale ✦</p>
+        <h1>Benvenuto da <span class="gold-text">Lucky Arcade</span></h1>
+        <p class="hero-sub">Otto giochi in stile casinò, missioni ogni giorno e crediti virtuali da far fruttare. Scegli il tuo gioco, punta e lascia che la fortuna faccia il resto. Nessun denaro reale, solo puro divertimento.</p>
+        <div class="hero-actions">
+          <a href="#games" class="btn primary big" id="cta-games">Scegli un gioco</a>
+          <span class="welcome-pill">🎁 5000 crediti di benvenuto</span>
+        </div>
+        <div id="guest-banner" class="guest-banner">
+          <span>👤 Stai giocando come ospite. Crea un account per salvare i progressi, aggiungere amici e giocare da altri dispositivi.</span>
+          <button type="button" class="btn primary tiny" data-open-auth>Accedi o registrati</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="stat-balance">5000</span><span class="stat-label">Crediti attuali</span></div>
+        <div class="stat"><span class="stat-num" id="stat-plays">0</span><span class="stat-label">Partite giocate</span></div>
+        <div class="stat"><span class="stat-num" id="stat-best">0</span><span class="stat-label">Miglior vincita</span></div>
+      </div>
+
+      <h2 class="section-title" id="games">I nostri giochi</h2>
+      <div class="games-grid">
+        <a class="game-card theme-slot" href="#slot">
+          <div class="card-art" data-art="slot"></div>
+          <div class="card-body">
+            <span class="tag">Jackpot ×100</span>
+            <h3>Slot Machine</h3>
+            <p>Tre rulli, simboli scintillanti e jackpot da urlo. Basta un clic sulla leva.</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-bj" href="#blackjack">
+          <div class="card-art" data-art="blackjack"></div>
+          <div class="card-body">
+            <span class="tag">Paga 3:2</span>
+            <h3>Blackjack</h3>
+            <p>Sfida il banco e avvicinati a 21 senza sballare. Il blackjack naturale paga 3 a 2.</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-roulette" href="#roulette">
+          <div class="card-art" data-art="roulette"></div>
+          <div class="card-body">
+            <span class="tag">Fino a ×36</span>
+            <h3>Roulette Europea</h3>
+            <p>Lancia la pallina sulla ruota con 37 numeri. Punta su colore, pari/dispari o numero secco.</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-dice" href="#dice">
+          <div class="card-art" data-art="dice"></div>
+          <div class="card-body">
+            <span class="tag">Fino a ×5</span>
+            <h3>Dadi</h3>
+            <p>Una mano lancia due dadi sul tavolo: sopra, sotto o esattamente 7?</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-poker" href="#poker">
+          <div class="card-art" data-art="poker"></div>
+          <div class="card-body">
+            <span class="tag">Scala reale ×250</span>
+            <h3>Video Poker</h3>
+            <p>Jacks or Better: tieni le carte giuste, cambia le altre e costruisci la mano perfetta.</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-wheel" href="#wheel">
+          <div class="card-art" data-art="wheel"></div>
+          <div class="card-body">
+            <span class="tag">Fino a ×10</span>
+            <h3>Ruota della Fortuna</h3>
+            <p>Un solo giro, 24 spicchi e moltiplicatori da ×½ a ×10. Dove si fermerà la lancetta?</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-hilo" href="#hilo">
+          <div class="card-art" data-art="hilo"></div>
+          <div class="card-body">
+            <span class="tag">Serie infinita</span>
+            <h3>Carta Alta o Bassa</h3>
+            <p>Indovina se la prossima carta sarà più alta o più bassa. Più rischi, più il moltiplicatore sale.</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+        <a class="game-card theme-scratch" href="#scratch">
+          <div class="card-art" data-art="scratch"></div>
+          <div class="card-body">
+            <span class="tag">Fino a ×50</span>
+            <h3>Gratta e Vinci</h3>
+            <p>Gratta le 9 caselle e trova tre simboli uguali per portarti a casa il premio.</p>
+            <span class="play-link">Gioca ora <i>→</i></span>
+          </div>
+        </a>
+      </div>
+
+      <h2 class="section-title" id="missions-section">Missioni giornaliere</h2>
+      <div class="missions-head">
+        <span>⏳ Nuove missioni tra <b id="mission-timer">--:--:--</b></span>
+        <span class="muted">Le missioni si azzerano ogni 24 ore: ritira le ricompense prima del reset!</span>
+      </div>
+      <div class="missions-grid" id="missions-list"></div>
+
+      <div class="how">
+        <div class="how-item"><span class="how-num">1</span><h4>Scegli</h4><p>Seleziona il gioco che preferisci dalla home.</p></div>
+        <div class="how-item"><span class="how-num">2</span><h4>Punta</h4><p>Usa le fiche per decidere quanti crediti rischiare.</p></div>
+        <div class="how-item"><span class="how-num">3</span><h4>Completa le missioni</h4><p>Ogni giorno nuovi obiettivi con crediti in regalo.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SLOT ================= -->
+    <section id="slot" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="slot"></div>
+        <div>
+          <h2>Slot Machine</h2>
+          <p class="sub">Allinea tre simboli uguali per vincere il jackpot.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="machine">
+          <div class="machine-marquee">★ ★ ★ &nbsp;LUCKY SLOT&nbsp; ★ ★ ★</div>
+          <div class="reels">
+            <div class="reel" id="reel0">🍒</div>
+            <div class="reel" id="reel1">🍋</div>
+            <div class="reel" id="reel2">🔔</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="bet-box" data-input="slot-bet"></div>
+          <button id="slot-spin" class="btn primary big">GIRA!</button>
+        </div>
+        <div id="slot-msg" class="message"></div>
+
+        <details class="paytable">
+          <summary>Tabella vincite</summary>
+          <div class="pay-grid">
+            <span>7️⃣ 7️⃣ 7️⃣</span><b>×100</b>
+            <span>💎 💎 💎</span><b>×50</b>
+            <span>⭐ ⭐ ⭐</span><b>×30</b>
+            <span>🔔 🔔 🔔</span><b>×20</b>
+            <span>🍋 🍋 🍋</span><b>×15</b>
+            <span>🍒 🍒 🍒</span><b>×10</b>
+            <span>🍒 🍒 + altro</span><b>×1</b>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= BLACKJACK ================= -->
+    <section id="blackjack" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="blackjack"></div>
+        <div>
+          <h2>Blackjack</h2>
+          <p class="sub">Arriva a 21 senza sballare e batti il banco.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="bj-table">
+          <div class="hand-block">
+            <h3>Banco <span id="bj-dealer-score" class="score"></span></h3>
+            <div id="bj-dealer" class="hand"></div>
+          </div>
+          <div class="table-line">IL BLACKJACK PAGA 3 A 2 · IL BANCO PESCA FINO A 17</div>
+          <div class="hand-block">
+            <h3>Tu <span id="bj-player-score" class="score"></span></h3>
+            <div id="bj-player" class="hand"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="bet-box" data-input="bj-bet"></div>
+          <div class="btn-row">
+            <button id="bj-deal" class="btn primary big">Distribuisci</button>
+            <button id="bj-hit" class="btn big" disabled>Carta</button>
+            <button id="bj-stand" class="btn big" disabled>Stai</button>
+          </div>
+        </div>
+        <div id="bj-msg" class="message"></div>
+      </div>
+    </section>
+
+    <!-- ================= ROULETTE ================= -->
+    <section id="roulette" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="roulette"></div>
+        <div>
+          <h2>Roulette Europea</h2>
+          <p class="sub">37 numeri, una sola pallina. Dove si fermerà?</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="wheel-stage">
+          <div class="wheel-wrap">
+            <svg id="rl-wheel" viewBox="0 0 320 320" aria-label="Ruota della roulette"></svg>
+            <div id="roulette-result" class="roulette-ball green">0</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="bet-box" data-input="rl-bet"></div>
+          <div class="field">
+            <span class="bet-label">Scommessa su</span>
+            <div class="seg" id="rl-type">
+              <button type="button" data-v="red" class="sel seg-red">Rosso ×2</button>
+              <button type="button" data-v="black" class="seg-black">Nero ×2</button>
+              <button type="button" data-v="even">Pari ×2</button>
+              <button type="button" data-v="odd">Dispari ×2</button>
+              <button type="button" data-v="low">1–18 ×2</button>
+              <button type="button" data-v="high">19–36 ×2</button>
+              <button type="button" data-v="number">Numero ×36</button>
+            </div>
+          </div>
+          <div class="field hidden" id="rl-number-wrap">
+            <span class="bet-label">Il tuo numero (0–36)</span>
+            <input type="number" id="rl-number" class="num-input" value="7" min="0" max="36">
+          </div>
+          <button id="rl-spin" class="btn primary big">Lancia la pallina</button>
+        </div>
+        <div id="rl-msg" class="message"></div>
+        <div class="history-label">Ultimi numeri</div>
+        <div id="rl-history" class="history"></div>
+      </div>
+    </section>
+
+    <!-- ================= DADI ================= -->
+    <section id="dice" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="dice"></div>
+        <div>
+          <h2>Dadi · Sopra o Sotto</h2>
+          <p class="sub">Una mano lancia i dadi sul tavolo: indovina il totale.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="dice-arena" id="dice-arena" title="Clicca per zoomare / tornare alla vista del tavolo">
+          <div class="arena-inner" id="arena-inner">
+            <div class="camera" id="dice-camera">
+              <div class="scene">
+                <div class="world" id="dice-world">
+                  <div class="felt">
+                    <div class="felt-ring"></div>
+                    <div class="felt-text top">SOTTO 2–6 &nbsp;·&nbsp; SETTE &nbsp;·&nbsp; SOPRA 8–12</div>
+                    <div class="felt-text logo">♠ LUCKY ARCADE ♦</div>
+                  </div>
+                  <div class="die-shadow" id="sh0"></div>
+                  <div class="die-shadow" id="sh1"></div>
+                  <div class="die3d" id="die3d0"></div>
+                  <div class="die3d" id="die3d1"></div>
+                  <div class="hand-marker" id="hand-marker"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hand" id="hand" aria-hidden="true">
+              <svg class="fist" viewBox="0 0 200 140">
+                <rect x="132" y="28" width="82" height="86" rx="12" fill="#1d2b4f"/>
+                <rect x="122" y="38" width="20" height="68" rx="7" fill="#f4f1ea"/>
+                <rect class="skin" x="48" y="34" width="92" height="74" rx="30"/>
+                <rect class="skin" x="30" y="38" width="54" height="21" rx="10.5"/>
+                <rect class="skin" x="28" y="58" width="56" height="21" rx="10.5"/>
+                <rect class="skin" x="30" y="78" width="54" height="21" rx="10.5"/>
+                <rect class="skin" x="36" y="97" width="46" height="19" rx="9.5"/>
+                <rect class="skin" x="56" y="20" width="62" height="23" rx="11.5" transform="rotate(-10 86 31)"/>
+              </svg>
+              <svg class="open" viewBox="0 0 200 140">
+                <rect x="132" y="28" width="82" height="86" rx="12" fill="#1d2b4f"/>
+                <rect x="122" y="38" width="20" height="68" rx="7" fill="#f4f1ea"/>
+                <rect class="skin" x="4" y="38" width="80" height="16" rx="8" transform="rotate(-8 84 46)"/>
+                <rect class="skin" x="0" y="56" width="84" height="16" rx="8" transform="rotate(-2 84 64)"/>
+                <rect class="skin" x="2" y="74" width="80" height="16" rx="8" transform="rotate(4 82 82)"/>
+                <rect class="skin" x="10" y="92" width="70" height="15" rx="7.5" transform="rotate(10 80 100)"/>
+                <rect class="skin" x="62" y="36" width="80" height="70" rx="24"/>
+                <rect class="skin" x="44" y="14" width="66" height="19" rx="9.5" transform="rotate(-26 104 24)"/>
+              </svg>
+            </div>
+            <div class="arena-hint" id="arena-hint"></div>
+          </div>
+        </div>
+
+        <div class="dice-total" id="dice-total">–</div>
+
+        <div class="controls">
+          <div class="bet-box" data-input="dice-bet"></div>
+          <div class="field">
+            <span class="bet-label">Scommessa su</span>
+            <div class="seg" id="dice-type">
+              <button type="button" data-v="under" class="sel">Meno di 7 <small>×2</small></button>
+              <button type="button" data-v="seven">Esattamente 7 <small>×5</small></button>
+              <button type="button" data-v="over">Più di 7 <small>×2</small></button>
+            </div>
+          </div>
+          <button id="dice-roll" class="btn primary big">Lancia i dadi</button>
+        </div>
+        <div id="dice-msg" class="message"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO POKER ================= -->
+    <section id="poker" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="poker"></div>
+        <div>
+          <h2>Video Poker</h2>
+          <p class="sub">Jacks or Better: tieni le carte che vuoi e cambia le altre.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pk-pay" id="pk-pay"></div>
+        <div class="pk-hand" id="pk-hand"></div>
+        <div class="controls">
+          <div class="bet-box" data-input="pk-bet"></div>
+          <div class="btn-row">
+            <button id="pk-deal" class="btn primary big">Distribuisci</button>
+            <button id="pk-draw" class="btn big" disabled>Cambia carte</button>
+          </div>
+        </div>
+        <div id="pk-msg" class="message"></div>
+      </div>
+    </section>
+
+    <!-- ================= RUOTA DELLA FORTUNA ================= -->
+    <section id="wheel" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="wheel"></div>
+        <div>
+          <h2>Ruota della Fortuna</h2>
+          <p class="sub">Punta e gira: il moltiplicatore sotto la lancetta è il tuo premio.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="fw-stage">
+          <div class="fw-pointer"></div>
+          <svg id="fw-wheel" viewBox="0 0 320 320" aria-label="Ruota della fortuna"></svg>
+        </div>
+        <div class="fw-legend" id="fw-legend"></div>
+        <div class="controls">
+          <div class="bet-box" data-input="fw-bet"></div>
+          <button id="fw-spin" class="btn primary big">Gira la ruota</button>
+        </div>
+        <div id="fw-msg" class="message"></div>
+      </div>
+    </section>
+
+    <!-- ================= CARTA ALTA O BASSA ================= -->
+    <section id="hilo" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="hilo"></div>
+        <div>
+          <h2>Carta Alta o Bassa</h2>
+          <p class="sub">Indovina la prossima carta e fai crescere il moltiplicatore. Incassa quando vuoi!</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="hl-stage">
+          <div class="hl-card" id="hl-current"></div>
+          <div class="hl-info">
+            <div id="hl-mult" class="big-mult">×1.00</div>
+            <div id="hl-streak" class="hl-streak">Serie: 0</div>
+          </div>
+        </div>
+        <div class="hl-history" id="hl-history"></div>
+        <div class="controls">
+          <div class="bet-box" data-input="hl-bet"></div>
+          <div class="btn-row">
+            <button id="hl-start" class="btn primary big">Inizia</button>
+            <button id="hl-higher" class="btn big" disabled>▲ Più alta</button>
+            <button id="hl-lower" class="btn big" disabled>▼ Più bassa</button>
+            <button id="hl-cash" class="btn big cash" disabled>Incassa</button>
+          </div>
+        </div>
+        <div id="hl-msg" class="message"></div>
+        <p class="hint">Se la carta successiva è uguale hai perso. Gli Assi sono le carte più alte.</p>
+      </div>
+    </section>
+
+    <!-- ================= GRATTA E VINCI ================= -->
+    <section id="scratch" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div class="head-art" data-art="scratch"></div>
+        <div>
+          <h2>Gratta e Vinci</h2>
+          <p class="sub">Compra un biglietto e gratta: tre simboli uguali e vinci!</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ticket">
+          <div class="ticket-title">✦ GRATTA &amp; VINCI ✦</div>
+          <div class="sc-grid" id="sc-grid"></div>
+          <div class="ticket-sub">Trova 3 simboli uguali</div>
+        </div>
+        <div class="controls">
+          <div class="bet-box" data-input="sc-bet"></div>
+          <div class="btn-row">
+            <button id="sc-buy" class="btn primary big">Compra biglietto</button>
+            <button id="sc-all" class="btn big" disabled>Gratta tutto</button>
+          </div>
+        </div>
+        <div id="sc-msg" class="message"></div>
+        <details class="paytable">
+          <summary>Tabella vincite</summary>
+          <div class="pay-grid">
+            <span>👑 👑 👑</span><b>×50</b>
+            <span>💎 💎 💎</span><b>×10</b>
+            <span>⭐ ⭐ ⭐</span><b>×5</b>
+            <span>🍀 🍀 🍀</span><b>×2</b>
+            <span>🍒 🍒 🍒</span><b>×1</b>
+          </div>
+        </details>
+      </div>
+    </section>
+    <!-- ================= AMICI ================= -->
+    <section id="friends" class="view">
+      <div class="game-head">
+        <a href="#home" class="back">← Home</a>
+        <div>
+          <h2>Amici</h2>
+          <p class="sub">Aggiungi gli amici con il loro nome utente e confronta i vostri crediti.</p>
+        </div>
+      </div>
+
+      <div class="panel fr-panel">
+        <div id="fr-guest" class="fr-guest">
+          <p>Per aggiungere amici ti serve un account. Crealo in pochi secondi: bastano un nome utente e una password.</p>
+          <button type="button" class="btn primary big" data-open-auth>Accedi o registrati</button>
+        </div>
+
+        <div id="fr-main" class="hidden">
+          <form id="fr-form" class="fr-form" autocomplete="off">
+            <input id="fr-input" type="text" maxlength="20" placeholder="Nome utente dell'amico" aria-label="Nome utente dell'amico">
+            <button type="submit" class="btn primary">Invia richiesta</button>
+          </form>
+          <div id="fr-msg" class="message"></div>
+
+          <h3 class="fr-title">Richieste ricevute</h3>
+          <div id="fr-incoming" class="fr-list"></div>
+
+          <h3 class="fr-title">I tuoi amici</h3>
+          <div id="fr-list" class="fr-list"></div>
+
+          <h3 class="fr-title">Richieste inviate</h3>
+          <div id="fr-outgoing" class="fr-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FEEDBACK ================= -->
+  <section class="feedback" id="feedback">
+    <div class="feedback-card">
+      <h2>💬 Lascia un feedback</h2>
+      <p class="sub">Un'idea, un problema o un consiglio? Scrivilo qui: il messaggio arriva direttamente via email allo sviluppatore.</p>
+      <form id="fb-form" novalidate>
+        <div class="fb-row">
+          <label>Tipo di messaggio
+            <select id="fb-type">
+              <option>Idea o suggerimento</option>
+              <option>Segnalazione di un problema</option>
+              <option>Complimenti</option>
+              <option>Altro</option>
+            </select>
+          </label>
+          <label>La tua email <small>(facoltativa, per ricevere risposta)</small>
+            <input type="email" id="fb-email" maxlength="100" placeholder="nome@esempio.it" autocomplete="email">
+          </label>
+        </div>
+        <label>Messaggio
+          <textarea id="fb-message" rows="5" maxlength="1500" placeholder="Scrivi qui il tuo feedback..."></textarea>
+        </label>
+        <input type="text" id="fb-honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="fb-status" class="message"></div>
+        <button type="submit" class="btn primary big" id="fb-submit">Invia feedback</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= ACCOUNT ================= -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Account">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="auth-close" aria-label="Chiudi">✕</button>
+
+      <div id="auth-guest">
+        <h3>Il tuo account</h3>
+        <p class="sub">Salva i progressi e gioca da qualsiasi dispositivo: ti bastano nome utente e password.</p>
+        <div class="seg" id="auth-tabs">
+          <button type="button" data-v="login" class="sel">Accedi</button>
+          <button type="button" data-v="register">Registrati</button>
+        </div>
+        <form id="auth-form">
+          <label>Nome utente
+            <input id="auth-user" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false">
+          </label>
+          <label>Password
+            <input id="auth-pass" type="password" maxlength="100" autocomplete="current-password">
+          </label>
+          <p class="auth-note" id="auth-note"></p>
+          <div id="auth-msg" class="message"></div>
+          <button type="submit" class="btn primary big" id="auth-submit">Accedi</button>
+        </form>
+      </div>
+
+      <div id="auth-user-panel" class="hidden">
+        <h3>👤 <span id="auth-name"></span></h3>
+        <p class="sub" id="auth-sync">Progressi sincronizzati con il tuo account.</p>
+        <p class="auth-note">Per giocare da un altro dispositivo, apri il sito lì e accedi con lo stesso nome utente e la stessa password.</p>
+        <button type="button" class="btn" id="auth-logout">Esci dall'account</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Gioca responsabilmente.</strong> Lucky Arcade usa solo crediti virtuali: non è un vero casinò e non prevede denaro reale.</p>
+    <p class="foot-small">♠ ♥ ♦ ♣ · Solo per divertimento</p>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
